@@ -50,4 +50,6 @@ public abstract class HeavenlyBody implements Comparable<HeavenlyBody> {
     int cmp = Double.compare(this.getAvgRadiusInKm(), comp.getAvgRadiusInKm());
     return cmp;
   }
+
+  public abstract double getAvgOrbitRadiusInKm();
 }

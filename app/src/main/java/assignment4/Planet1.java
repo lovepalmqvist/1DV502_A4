@@ -68,4 +68,8 @@ public class Planet1 extends HeavenlyBody {
   public double getAvgOrbitRadiusInKm() {
     return avgOrbitRadiusInKm;
   }
+
+  public ArrayList<Moon1> getMoons() {
+    return moons;
+  }
 }
