@@ -1,21 +1,91 @@
 package assignment4;
 
+import java.io.BufferedReader;
+import java.io.BufferedWriter;
+import java.io.FileInputStream;
+import java.io.FileOutputStream;
+import java.io.IOException;
+import java.io.InputStreamReader;
+import java.io.OutputStreamWriter;
+import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
+
 /**
   * .
   */
 
 
 public class App {
+  private ArrayList<Star1> stars = new ArrayList<>();
 
   /**
   * .
   */
 
-  public void getBodiesFromFile() {
+  public ArrayList<Star1> solarSystemReader() {
+    try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(
+        "app/src/main/java/assignment4/solarsystems.data"), StandardCharsets.UTF_8))) {
+      String line;
+      Star1 currentStar = null;
+      Planet1 currentPlanet = null;
+      while ((line = br.readLine()) != null) {
+        int depth = getDepth(line);
+        String[] parts = line.trim().split(":");
+        String name = parts[0];
+        int radius = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+        int distance = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
+        if (depth == 0) {
+          currentStar = new Star1(name, radius);
+          stars.add(currentStar);
+          currentPlanet = null;
+        } else if (depth == 1) {
+          currentPlanet = currentStar.addPlanet(name, radius, distance);
+        } else if (depth == 2) {
+          currentPlanet.addMoon(name, radius, distance);
+        }
+      }
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+    ArrayList<Star1> copy = new ArrayList<>(stars);
+    return copy;
+  }
     
+  private int getDepth(String line) {
+    int depth = 0;
+    while (line.startsWith("-")) {
+      depth++;
+      line = line.substring(1);
+    }
+    return depth;
   }
 
+  /**
+   * .
+   */
 
+  public void saveSolarSystemToFile(ArrayList<Star1> stars) {
+    try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(
+        "app/src/main/java/assignment4/solarsystems_new.data"), StandardCharsets.UTF_8))) {
+      for (Star1 star : stars) {
+        bw.write(star.getName() + ":" + star.getAvgRadiusInKm());
+        bw.newLine();
+        for (Planet1 planet : star.getPlanets()) {
+          bw.write(planet.getName() + ":" + planet.getAvgRadiusInKm() + ":"
+              + planet.getAvgOrbitRadiusInKm());
+          bw.newLine();
+          for (Moon1 moon : planet.getMoons()) {
+            bw.write(moon.getName() + ":" + moon.getAvgRadiusInKm() + ":"
+                + moon.getAvgOrbitRadiusInKm());
+            bw.newLine();
+          }
+        }
+      }
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
+  
 
   /**
    * The App starting point.
@@ -23,10 +93,8 @@ public class App {
    * @param args Unused program arguments.
    */
   public static void main(String[] args) {
-    App theApp = new App();
-    //theApp.getBodiesFromFile();
-    UI ui = new UI();
-    ui.addStar();
+    UserInterface ui = new UserInterface();
+    //ui.addStar();
     ui.menu();
   }
 }

@@ -1,5 +1,6 @@
 package assignment4;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
@@ -11,69 +12,10 @@ import java.util.Scanner;
 * .
 */
 
-public class UI {
-  ArrayList<Star1> stars = new ArrayList<>();
-  private Scanner scanner = new Scanner(System.in);
-
-  /**
-  * .
-  */
-
-  public void addStar() {
-
-    assignment4.Star1 sun123 =
-          new assignment4.Star1("Sun123", 700000);
-    stars.add(sun123);
-
-    var mercury = sun123.addPlanet("mercury", 2439, 57910000);
-    mercury.addMoon("moon", 1137, 17370);
-
-    var venus = sun123.addPlanet("venus", 6052, 108200000);
-    venus.addMoon("phobos", 12, 120);
-    venus.addMoon("deimos", 6, 60);
-
-    var uranus = sun123.addPlanet("uranus", 25559, 2876679082L);
-    uranus.addMoon("io", 1821, 18210);
-    uranus.addMoon("europa", 1560, 15600);
-    uranus.addMoon("ganymede", 2634, 26340);
-    uranus.addMoon("callisto", 2410, 24100);
-
-    var neptune = sun123.addPlanet("neptune", 24764, 4498396441L);
-    neptune.addMoon("mimas", 198, 1980);
-    neptune.addMoon("enceladus", 252, 2520);
-    neptune.addMoon("tethys", 533, 5330);
-    neptune.addMoon("dione", 561, 5610);
-    neptune.addMoon("rhea", 764, 7640);
-    neptune.addMoon("titan", 2575, 25750);
-
-
-
-    assignment4.Star1 sun =
-          new assignment4.Star1("Sun", 696342);
-    stars.add(sun);
-
-    var earth = sun.addPlanet("earth", 6371, 63710);
-    earth.addMoon("moon", 1737, 17370);
-
-    var mars = sun.addPlanet("mars", 3389, 33890);
-    mars.addMoon("phobos", 12, 120);
-    mars.addMoon("deimos", 6, 60);
-
-    var jupiter = sun.addPlanet("jupiter", 69911, 699110);
-    jupiter.addMoon("io", 1821, 18210);
-    jupiter.addMoon("europa", 1560, 15600);
-    jupiter.addMoon("ganymede", 2634, 26340);
-    jupiter.addMoon("callisto", 2410, 24100);
-
-    var saturn = sun.addPlanet("saturn", 58232, 582320);
-    saturn.addMoon("mimas", 198, 1980);
-    saturn.addMoon("enceladus", 252, 2520);
-    saturn.addMoon("tethys", 533, 5330);
-    saturn.addMoon("dione", 561, 5610);
-    saturn.addMoon("rhea", 764, 7640);
-    saturn.addMoon("titan", 2575, 25750);
-  
-  }
+public class UserInterface {
+  App app = new App();
+  private ArrayList<Star1> stars = app.solarSystemReader();
+  private Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8.name());
 
   /**
    * .
@@ -93,6 +35,7 @@ public class UI {
           secondMenu();
           break;
         case "2":
+          app.saveSolarSystemToFile(stars);
           System.exit(0);
           break;
         default:
@@ -123,12 +66,13 @@ public class UI {
         Star1 selectedSystem = stars.get(choice - 1);
 
         while (true) {
-          System.out.println("1. Remove the star of the solar system");
-          System.out.println("2. Select a planet to modify");
-          System.out.println("3. Order the solar system hierarchically");
-          System.out.println("4. Order the solar system by size");
-          System.out.println("5. Order the solar system by orbital radius (closest first)");
-          System.out.println("6. Quit");
+          System.out.println("1. Add a new star");
+          System.out.println("2. Remove the star of the solar system");
+          System.out.println("3. Select a planet to modify");
+          System.out.println("4. Order the solar system hierarchically");
+          System.out.println("5. Order the solar system by size");
+          System.out.println("6. Order the solar system by orbital radius (closest first)");
+          System.out.println("7. Quit");
           System.out.print("Select an option: ");
         
           scanner.nextLine();
@@ -136,26 +80,29 @@ public class UI {
   
           switch (selection) {
             case "1":
+              addStar1();
+              break;
+            case "2":
               stars.remove(selectedSystem);
               System.out.println("Star removed!");
               menu();
               break;
-            case "2":
+            case "3":
               thirdMenu(selectedSystem);
               break;
-            case "3":
+            case "4":
               System.out.println(selectedSystem.toString());
               menu();
               break;
-            case "4":
+            case "5":
               HeavenlyBody[] heavenlyBodies = selectedSystem.getHeavenlyBodies();
               Arrays.sort(heavenlyBodies);
               for (HeavenlyBody bodies : heavenlyBodies) {
-                printHeavenlyBody(bodies);
+                printHeavenlyBodyRadius(bodies);
               }
               menu();
               break;
-            case "5":
+            case "6":
               Comparator<HeavenlyBody> compareByOrbitRadius = Comparator.comparingDouble(
                   HeavenlyBody::getAvgOrbitRadiusInKm);
               List<HeavenlyBody> heavenlyBody = new ArrayList<>();
@@ -165,11 +112,12 @@ public class UI {
               }
               heavenlyBody.sort(compareByOrbitRadius);
               for (HeavenlyBody bodies : heavenlyBody) {
-                printHeavenlyBodies(bodies);
+                printHeavenlyBodyOradius(bodies);
               }
               menu();
               break;
-            case "6":
+            case "7":
+              app.saveSolarSystemToFile(stars);
               System.exit(0);
               break;
             default:
@@ -210,6 +158,7 @@ public class UI {
             addPlanet1(selectedSystem);
             break;
           case "2":
+            app.saveSolarSystemToFile(stars);
             System.exit(0);
             break;
           default:
@@ -254,6 +203,7 @@ public class UI {
               fourthMenu(chosenPlanet);
               break;
             case "4":
+              app.saveSolarSystemToFile(stars);
               System.exit(0);
               break;
             default:
@@ -295,6 +245,7 @@ public class UI {
             addMoon1(chosenPlanet);
             break;
           case "2":
+            app.saveSolarSystemToFile(stars);
             System.exit(0);
             break;
           default:
@@ -335,6 +286,7 @@ public class UI {
               menu();
               break;
             case "3":
+              app.saveSolarSystemToFile(stars);
               System.exit(0);
               break;
             default:
@@ -353,8 +305,26 @@ public class UI {
    * .
    */
 
-  public void addPlanet1(Star1 selectedSystem) {
+  public void addStar1() {
+    System.out.print("Please Enter the name of the new star: ");
+    final String name = scanner.nextLine();
 
+    System.out.print("Please Enter the radius of the new star in km: ");
+    int radius = scanner.nextInt();
+
+    scanner.nextLine();
+    Star1 newStar = new Star1(name, radius);
+    stars.add(newStar);
+
+    System.out.println("Star added!");
+    menu();
+  }
+
+  /**
+   * .
+   */
+
+  public void addPlanet1(Star1 selectedSystem) {
     System.out.print("Please Enter the name of the new planet: ");
     final String name = scanner.nextLine();
 
@@ -365,7 +335,7 @@ public class UI {
     System.out.print("Please Enter the orbit radius of the new planet in km: ");
     double oradius = scanner.nextDouble();
 
-    selectedSystem.addPlanet(name, radius, oradius);
+    selectedSystem.addPlanet("-" + name, radius, oradius);
 
     scanner.nextLine();
     System.out.println("Planet added!");
@@ -387,19 +357,27 @@ public class UI {
     System.out.print("Please Enter the orbit radius of the new moon in km: ");
     double oradius = scanner.nextDouble();
 
-    chosenPlanet.addMoon(name, radius, oradius);
+    chosenPlanet.addMoon("--" + name, radius, oradius);
 
     scanner.nextLine();
     System.out.println("Moon added!");
     menu();
   }
 
-  public void printHeavenlyBody(HeavenlyBody bodies) {
+  /**
+   * .
+   */
+
+  public void printHeavenlyBodyRadius(HeavenlyBody bodies) {
     System.out.println("Heavenly Body: " + bodies.getName() + ", average radius "
         + bodies.getAvgRadiusInKm() + "km");
   }
 
-  public void printHeavenlyBodies(HeavenlyBody bodies) {
+  /**
+   * .
+   */
+
+  public void printHeavenlyBodyOradius(HeavenlyBody bodies) {
     System.out.println("Heavenly Body: " + bodies.getName() + ", orbit radius "
         + bodies.getAvgOrbitRadiusInKm() + "km");
   }

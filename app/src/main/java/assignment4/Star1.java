@@ -66,8 +66,13 @@ public class Star1 extends HeavenlyBody {
     return result;
   }
 
+  /**
+   * .
+   */
+
   public ArrayList<Planet1> getPlanets() {
-    return planets;
+    ArrayList<Planet1> copy = new ArrayList<>(planets);
+    return copy;
   }
 
   public double getAvgOrbitRadiusInKm() {

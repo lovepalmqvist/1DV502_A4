@@ -70,6 +70,7 @@ public class Planet1 extends HeavenlyBody {
   }
 
   public ArrayList<Moon1> getMoons() {
-    return moons;
+    ArrayList<Moon1> copy = new ArrayList<>(moons);
+    return copy;
   }
 }
