@@ -73,4 +73,8 @@ public class Planet1 extends HeavenlyBody {
     ArrayList<Moon1> copy = new ArrayList<>(moons);
     return copy;
   }
+
+  public void removeMoon(Moon1 moon) {
+    moons.remove(moon);
+  }
 }

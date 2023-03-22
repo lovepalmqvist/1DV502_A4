@@ -78,4 +78,8 @@ public class Star1 extends HeavenlyBody {
   public double getAvgOrbitRadiusInKm() {
     return 0;
   }
+
+  public void removePlanet(Planet1 planet) {
+    planets.remove(planet);
+  }
 }

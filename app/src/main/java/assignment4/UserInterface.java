@@ -5,7 +5,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
 import java.util.InputMismatchException;
-import java.util.List;
 import java.util.Scanner;
 
 /**
@@ -14,8 +13,8 @@ import java.util.Scanner;
 
 public class UserInterface {
   App app = new App();
-  private ArrayList<Star1> stars = app.solarSystemReader();
-  private Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8.name());
+  protected ArrayList<Star1> stars = app.solarSystemReader();
+  protected Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8.name());
 
   /**
    * .
@@ -71,7 +70,7 @@ public class UserInterface {
           System.out.println("3. Select a planet to modify");
           System.out.println("4. Order the solar system hierarchically");
           System.out.println("5. Order the solar system by size");
-          System.out.println("6. Order the solar system by orbital radius (closest first)");
+          System.out.println("6. Order the solar system by orbital radius");
           System.out.println("7. Quit");
           System.out.print("Select an option: ");
         
@@ -105,7 +104,7 @@ public class UserInterface {
             case "6":
               Comparator<HeavenlyBody> compareByOrbitRadius = Comparator.comparingDouble(
                   HeavenlyBody::getAvgOrbitRadiusInKm);
-              List<HeavenlyBody> heavenlyBody = new ArrayList<>();
+              ArrayList<HeavenlyBody> heavenlyBody = new ArrayList<>();
               heavenlyBody.addAll(selectedSystem.getPlanets());
               for (Planet1 planet : selectedSystem.getPlanets()) {
                 heavenlyBody.addAll(planet.getMoons());
@@ -195,7 +194,7 @@ public class UserInterface {
               addPlanet1(selectedSystem);
               break;
             case "2":
-              planets.remove(chosenPlanet);
+              selectedSystem.removePlanet(chosenPlanet);
               System.out.println("Planet removed!");
               menu();
               break;
@@ -281,7 +280,7 @@ public class UserInterface {
               addMoon1(chosenPlanet);
               break;
             case "2":
-              moons.remove(chosenMoon);
+              chosenPlanet.removeMoon(chosenMoon);
               System.out.println("Moon removed!");
               menu();
               break;
