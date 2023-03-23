@@ -52,7 +52,7 @@ public class UserInterface {
    * User gets to choose which solar system to view, and can there after make choices based on what they want to do.
    */
 
-  public void secondMenu() {
+  private void secondMenu() {
 
     for (int i = 0; i < stars.size(); i++) {
       System.out.println((i + 1) + ". " + stars.get(i).getName());
@@ -163,7 +163,7 @@ public class UserInterface {
    * User gets option to choose which planet of the chosen solar system to modify, or add a new one.
    */
 
-  public void thirdMenu(Star1 selectedSystem) {
+  private void thirdMenu(Star1 selectedSystem) {
     ArrayList<Planet1> planets = selectedSystem.getPlanets();
     int counter = 1;
     for (Planet1 planet : planets) {
@@ -249,7 +249,7 @@ public class UserInterface {
    * User gets option to choose which moon of the chosen planet to modify, or add a new one.
    */
 
-  public void fourthMenu(Planet1 chosenPlanet) {
+  private void fourthMenu(Planet1 chosenPlanet) {
 
     ArrayList<Moon1> moons = chosenPlanet.getMoons();
     int counter = 1;
@@ -332,7 +332,7 @@ public class UserInterface {
    * Method which adds a new star and by doing so a new solar system.
    */
 
-  public void addStar1() {
+  private void addStar1() {
     System.out.print("Please Enter the name of the new star: ");
     final String name = scanner.nextLine();
 
@@ -352,7 +352,7 @@ public class UserInterface {
    * Method which adds a new planet to the chosen star.
    */
 
-  public void addPlanet1(Star1 selectedSystem) {
+  private void addPlanet1(Star1 selectedSystem) {
     System.out.print("Please Enter the name of the new planet: ");
     final String name = scanner.nextLine();
 
@@ -376,7 +376,7 @@ public class UserInterface {
    * Method which adds a new moon to the chosen planet.
    */
 
-  public void addMoon1(Planet1 chosenPlanet) {
+  private void addMoon1(Planet1 chosenPlanet) {
     System.out.print("Please Enter the name of the new moon: ");
     final String name = scanner.nextLine();
 
@@ -400,7 +400,7 @@ public class UserInterface {
    * Prints the radius of heavenly bodies. Used if user chooses to order solar system by radius.
    */
 
-  public void printHeavenlyBodyRadius(HeavenlyBody bodies) {
+  private void printHeavenlyBodyRadius(HeavenlyBody bodies) {
     System.out.println("Heavenly Body: " + bodies.getName() + ", average radius "
         + bodies.getAvgRadiusInKm() + "km");
   }
@@ -409,7 +409,7 @@ public class UserInterface {
    * Prints the orbit radius of heavenly boides. Used if user chooses to order solar system by orbits radius.
    */
 
-  public void printHeavenlyBodyOradius(HeavenlyBody bodies) {
+  private void printHeavenlyBodyOradius(HeavenlyBody bodies) {
     System.out.println("Heavenly Body: " + bodies.getName() + ", orbit radius "
         + bodies.getAvgOrbitRadiusInKm() + "km");
   }
