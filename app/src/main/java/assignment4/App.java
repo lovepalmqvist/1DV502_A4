@@ -11,7 +11,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 
 /**
-  * .
+  * The App class.
   */
 
 
@@ -19,12 +19,12 @@ public class App {
   private ArrayList<Star1> stars = new ArrayList<>();
 
   /**
-  * .
+  * Reads data from solarsystems.data. Strongly inspired by chatGPT ngl.
   */
 
   public ArrayList<Star1> solarSystemReader() {
     try (BufferedReader br = new BufferedReader(new InputStreamReader(new FileInputStream(
-        "app/src/main/java/assignment4/solarsystems.data"), StandardCharsets.UTF_8))) {
+        System.getProperty("user.dir") + "/src/main/java/assignment4/solarsystems.data"), StandardCharsets.UTF_8))) {
       String line;
       Star1 currentStar = null;
       Planet1 currentPlanet = null;
@@ -32,8 +32,16 @@ public class App {
         int depth = getDepth(line);
         String[] parts = line.trim().split(":");
         String name = parts[0];
-        int radius = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
-        int distance = parts.length > 2 ? Integer.parseInt(parts[2]) : 0;
+        int radius = 0;
+        if (parts.length > 1) {
+          radius = Integer.parseInt(parts[1]);
+        }
+        double distance = 0;
+        if (parts.length > 2) {
+          distance = Double.parseDouble(parts[2]);
+        }
+        //int radius = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
+        //double distance = parts.length > 2 ? Double.parseDouble(parts[2]) : 0;
         if (depth == 0) {
           currentStar = new Star1(name, radius);
           stars.add(currentStar);
@@ -50,6 +58,10 @@ public class App {
     ArrayList<Star1> copy = new ArrayList<>(stars);
     return copy;
   }
+
+  /**
+   * Used by solarSystemReader in order to get if object in file is star, planet or moon.
+   */
     
   private int getDepth(String line) {
     int depth = 0;
@@ -61,12 +73,12 @@ public class App {
   }
 
   /**
-   * .
+   * Writes data to solarsystems.data.
    */
 
   public void saveSolarSystemToFile(ArrayList<Star1> stars) {
     try (BufferedWriter bw = new BufferedWriter(new OutputStreamWriter(new FileOutputStream(
-        "app/src/main/java/assignment4/solarsystems_new.data"), StandardCharsets.UTF_8))) {
+        System.getProperty("user.dir") + "/src/main/java/assignment4/solarsystems.data"), StandardCharsets.UTF_8))) {
       for (Star1 star : stars) {
         bw.write(star.getName() + ":" + star.getAvgRadiusInKm());
         bw.newLine();

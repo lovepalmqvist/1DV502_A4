@@ -47,7 +47,7 @@ public class Star1 extends HeavenlyBody {
 
   protected void checkAvgRadiusInKm(int radius) {
     if (radius < 16700 || radius > 2000000) {
-      throw new IllegalArgumentException("Star cannot be smaller than 16700km");
+      throw new IllegalArgumentException("Star cannot be smaller than 16700km and not larger than 2000000km");
     }
   }
 
@@ -65,10 +65,6 @@ public class Star1 extends HeavenlyBody {
     }
     return result;
   }
-
-  /**
-   * .
-   */
 
   public ArrayList<Planet1> getPlanets() {
     ArrayList<Planet1> copy = new ArrayList<>(planets);

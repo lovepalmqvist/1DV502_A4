@@ -8,21 +8,26 @@ import java.util.InputMismatchException;
 import java.util.Scanner;
 
 /**
-* .
+* The class UserInterface.
 */
 
 public class UserInterface {
   App app = new App();
-  protected ArrayList<Star1> stars = app.solarSystemReader();
-  protected Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8.name());
+  private ArrayList<Star1> stars = app.solarSystemReader();
+  private Scanner scanner = new Scanner(System.in, StandardCharsets.UTF_8.name());
+  private boolean running;
+
+  public UserInterface() {
+    running = true;
+  }
 
   /**
-   * .
+   * Menu, the method where the beginning of my UI.
    */
 
   public void menu() {
     
-    while (true) {
+    while (running) {
       System.out.println("1. View all solar systems and make changes");
       System.out.println("2. Quit");
       System.out.print("Select an option: ");
@@ -35,7 +40,7 @@ public class UserInterface {
           break;
         case "2":
           app.saveSolarSystemToFile(stars);
-          System.exit(0);
+          running = false;
           break;
         default:
           System.out.println("Invalid choice. Please try again");
@@ -44,7 +49,7 @@ public class UserInterface {
   }
 
   /**
-   * .
+   * User gets to choose which solar system to view, and can there after make choices based on what they want to do.
    */
 
   public void secondMenu() {
@@ -52,19 +57,42 @@ public class UserInterface {
     for (int i = 0; i < stars.size(); i++) {
       System.out.println((i + 1) + ". " + stars.get(i).getName());
     }
+
+    if (stars.size() == 0) {
+      while (running) {
+        System.out.println("There doesn't exist any stars!");
+        System.out.println("1. Add a star");
+        System.out.println("2. Quit");
+        System.out.print("Select an option: ");
+
+        String val = scanner.nextLine();
+
+        switch (val) {
+          case "1":
+            addStar1();
+            break;
+          case "2":
+            app.saveSolarSystemToFile(stars);
+            running = false;
+            break;
+          default:
+            System.out.println("Invalid choice. Please try again");
+        }
+      }
+    }
+
     System.out.print("Select which solar system to modify: ");
     int choice;
     try {
       choice = scanner.nextInt();
 
       if (choice < 1 || choice > stars.size()) {
-        System.out.println("Invalid choice. Please enter a number between 1 and " + stars.size()
-            + ".");
+        System.out.println("Invalid choice. Please enter a number between 1 and " + stars.size() + ".");
         secondMenu();
       } else {
         Star1 selectedSystem = stars.get(choice - 1);
 
-        while (true) {
+        while (running) {
           System.out.println("1. Add a new star");
           System.out.println("2. Remove the star of the solar system");
           System.out.println("3. Select a planet to modify");
@@ -117,7 +145,7 @@ public class UserInterface {
               break;
             case "7":
               app.saveSolarSystemToFile(stars);
-              System.exit(0);
+              running = false;
               break;
             default:
               System.out.println("Invalid choice. Please try again");
@@ -132,7 +160,7 @@ public class UserInterface {
   }
 
   /**
-   * .
+   * User gets option to choose which planet of the chosen solar system to modify, or add a new one.
    */
 
   public void thirdMenu(Star1 selectedSystem) {
@@ -144,7 +172,7 @@ public class UserInterface {
     }
 
     if (planets.size() == 0) {
-      while (true) {
+      while (running) {
         System.out.println("This star does not have any planets!");
         System.out.println("1. Add a planet to the solar system");
         System.out.println("2. Quit");
@@ -158,7 +186,7 @@ public class UserInterface {
             break;
           case "2":
             app.saveSolarSystemToFile(stars);
-            System.exit(0);
+            running = false;
             break;
           default:
             System.out.println("Invalid choice. Please try again");
@@ -179,9 +207,9 @@ public class UserInterface {
         Planet1 chosenPlanet = planets.get(choice - 1);
         System.out.println("You chose: " + chosenPlanet.getName());
 
-        while (true) {
-          System.out.println("1. Add a planet to the solarsystem");
-          System.out.println("2. Remove the chosen planet from the solarsystem.");
+        while (running) {
+          System.out.println("1. Add a planet to the solar system");
+          System.out.println("2. Remove the chosen planet from the solar system.");
           System.out.println("3. Select a moon from chosen planet to modify");
           System.out.println("4. Quit");
           System.out.print("Select an option: ");
@@ -203,7 +231,7 @@ public class UserInterface {
               break;
             case "4":
               app.saveSolarSystemToFile(stars);
-              System.exit(0);
+              running = false;
               break;
             default:
               System.out.println("Invalid choice. Please try again");
@@ -218,7 +246,7 @@ public class UserInterface {
   }
 
   /**
-   * .
+   * User gets option to choose which moon of the chosen planet to modify, or add a new one.
    */
 
   public void fourthMenu(Planet1 chosenPlanet) {
@@ -231,7 +259,7 @@ public class UserInterface {
     }
 
     if (moons.size() == 0) {
-      while (true) {
+      while (running) {
         System.out.println("This planet does not have any moons!");
         System.out.println("1. Add a moon to the solar system");
         System.out.println("2. Quit");
@@ -245,7 +273,7 @@ public class UserInterface {
             break;
           case "2":
             app.saveSolarSystemToFile(stars);
-            System.exit(0);
+            running = false;
             break;
           default:
             System.out.println("Invalid choice. Please try again");
@@ -266,9 +294,9 @@ public class UserInterface {
         Moon1 chosenMoon = moons.get(choice - 1);
         System.out.println("You chose: " + chosenMoon.getName());
   
-        while (true) {
-          System.out.println("1. Add a Moon to the solarsystem");
-          System.out.println("2. Remove the chosen moon from the solarsystem.");
+        while (running) {
+          System.out.println("1. Add a Moon to the solar system");
+          System.out.println("2. Remove the chosen moon from the solar system.");
           System.out.println("3. Quit");
           System.out.print("Select an option: ");
   
@@ -286,7 +314,7 @@ public class UserInterface {
               break;
             case "3":
               app.saveSolarSystemToFile(stars);
-              System.exit(0);
+              running = false;
               break;
             default:
               System.out.println("Invalid choice. Please try again");
@@ -301,14 +329,15 @@ public class UserInterface {
   }
 
   /**
-   * .
+   * Method which adds a new star and by doing so a new solar system.
    */
 
   public void addStar1() {
     System.out.print("Please Enter the name of the new star: ");
     final String name = scanner.nextLine();
 
-    System.out.print("Please Enter the radius of the new star in km: ");
+    System.out.print("Please Enter the radius of the new star in km"
+        + " (Star cannot be smaller than 16700km and not larger than 2000000km): ");
     int radius = scanner.nextInt();
 
     scanner.nextLine();
@@ -320,18 +349,20 @@ public class UserInterface {
   }
 
   /**
-   * .
+   * Method which adds a new planet to the chosen star.
    */
 
   public void addPlanet1(Star1 selectedSystem) {
     System.out.print("Please Enter the name of the new planet: ");
     final String name = scanner.nextLine();
 
-    System.out.print("Please Enter the radius of the new planet in km: ");
+    System.out.print("Please Enter the radius of the new planet in km"
+        + " (Planet cannot be smaller than 2000km and not larger than 200000km): ");
     int radius = scanner.nextInt();
 
     scanner.nextLine();
-    System.out.print("Please Enter the orbit radius of the new planet in km: ");
+    System.out.print("Please Enter the orbit radius of the new planet in km"
+        + " (Minimum orbit radius of a Planet is 18000km): ");
     double oradius = scanner.nextDouble();
 
     selectedSystem.addPlanet("-" + name, radius, oradius);
@@ -342,18 +373,20 @@ public class UserInterface {
   }
 
   /**
-   * .
+   * Method which adds a new moon to the chosen planet.
    */
 
   public void addMoon1(Planet1 chosenPlanet) {
     System.out.print("Please Enter the name of the new moon: ");
     final String name = scanner.nextLine();
 
-    System.out.print("Please Enter the radius of the new moon in km: ");
+    System.out.print("Please Enter the radius of the new moon in km"
+        + " (Moon can't be smaller than 6km and not larger than 10000km."
+        + " Moon also can't be larger than half the planet's radius): ");
     int radius = scanner.nextInt();
 
     scanner.nextLine();
-    System.out.print("Please Enter the orbit radius of the new moon in km: ");
+    System.out.print("Please Enter the orbit radius of the new moon in km (Minimum orbit radius of a Moon is 60km): ");
     double oradius = scanner.nextDouble();
 
     chosenPlanet.addMoon("--" + name, radius, oradius);
@@ -364,7 +397,7 @@ public class UserInterface {
   }
 
   /**
-   * .
+   * Prints the radius of heavenly bodies. Used if user chooses to order solar system by radius.
    */
 
   public void printHeavenlyBodyRadius(HeavenlyBody bodies) {
@@ -373,7 +406,7 @@ public class UserInterface {
   }
 
   /**
-   * .
+   * Prints the orbit radius of heavenly boides. Used if user chooses to order solar system by orbits radius.
    */
 
   public void printHeavenlyBodyOradius(HeavenlyBody bodies) {
