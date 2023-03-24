@@ -36,4 +36,5 @@ A planet's radius can't be smallar than 2000km or larger than 200000km. A planet
 A star's radius can't be smaller than 16700km or larger than 2000000km.
 
 This has been a stressful assignment. Between two tests on monday and sunday and with last week going to studying for the former test, this has been a grind. I am not entierly happy with my program, mostly because of the size of the UserInterface class, which is about 400 rows long compared to the other classes who are at most 100 rows. I've tried several times to split the class up in multiple different classes but as soon as I do that it stops working in one way or another. 
-I am however fairly happy with this. I belive that I have finished all the requirements for passing grades E-C, as you are able to do all the things listed in the menu, as well as error handling. 
+I am however fairly happy with this. I belive that I have finished all the requirements for passing grades E-C, as you are able to do all the things listed in the menu, as well as error handling.
+It may not be perfect but lord knows it works. For me at least.
