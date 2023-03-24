@@ -22,7 +22,7 @@ public class UserInterface {
   }
 
   /**
-   * Menu, the method where the beginning of my UI.
+   * Menu, the method where my UI begins.
    */
 
   public void menu() {
