@@ -28,3 +28,12 @@ The results of the build process will be shown to you, and you can dig deeper by
 
 ## Adding existing code
 If you have already worked on the task in whole or part using your own gradle setup we reccomend that you copy only the source code files into this structure. Your source code should be copied into the `app/src/main/java/` folder and you can change the `application` `mainClass` in `build.gradle` accordingly.
+
+
+## Limits for heavenly bodies and more
+I've decided to use the same limits for radius and orbit radius as in assignment 2, meaning a moon's radius can't be smaller than 6km or larger the 10000km. At the same time a moon can't be larger than half the planet's radius. A moon's orbit radius can't be smaller than 60km.
+A planet's radius can't be smallar than 2000km or larger than 200000km. A planet's orbit radius can't be smaller than 18000km.
+A star's radius can't be smaller than 16700km or larger than 2000000.
+
+This has been a stressful assignment. Between two tests on monday and sunday and with last week going to studying for the former test, this has been a grind. I am not entierly happy with my program, mostly because of the size of the UserInterface class, which is about 400 rows long compared to the other classes who are at most 100 rows. I've tried several times to split the class up in multiple different classes but as soon as I do that it stops working in one way or another. 
+I am however fairly happy with this. I belive that I have finished all the requirements for passing grades E-C, as you are able to do all the things listed in the menu, as well as error handling. 
