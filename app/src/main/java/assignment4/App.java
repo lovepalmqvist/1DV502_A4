@@ -40,8 +40,6 @@ public class App {
         if (parts.length > 2) {
           distance = Double.parseDouble(parts[2]);
         }
-        //int radius = parts.length > 1 ? Integer.parseInt(parts[1]) : 0;
-        //double distance = parts.length > 2 ? Double.parseDouble(parts[2]) : 0;
         if (depth == 0) {
           currentStar = new Star1(name, radius);
           stars.add(currentStar);

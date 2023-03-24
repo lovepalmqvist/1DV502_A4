@@ -27,7 +27,7 @@ public class UserInterface {
 
   public void menu() {
     
-    while (running) {
+    while (true) {
       System.out.println("1. View all solar systems and make changes");
       System.out.println("2. Quit");
       System.out.print("Select an option: ");
@@ -40,7 +40,7 @@ public class UserInterface {
           break;
         case "2":
           app.saveSolarSystemToFile(stars);
-          running = false;
+          System.exit(0);
           break;
         default:
           System.out.println("Invalid choice. Please try again");
@@ -59,7 +59,7 @@ public class UserInterface {
     }
 
     if (stars.size() == 0) {
-      while (running) {
+      while (true) {
         System.out.println("There doesn't exist any stars!");
         System.out.println("1. Add a star");
         System.out.println("2. Quit");
@@ -73,7 +73,7 @@ public class UserInterface {
             break;
           case "2":
             app.saveSolarSystemToFile(stars);
-            running = false;
+            System.exit(0);
             break;
           default:
             System.out.println("Invalid choice. Please try again");
@@ -172,7 +172,7 @@ public class UserInterface {
     }
 
     if (planets.size() == 0) {
-      while (running) {
+      while (true) {
         System.out.println("This star does not have any planets!");
         System.out.println("1. Add a planet to the solar system");
         System.out.println("2. Quit");
@@ -186,7 +186,7 @@ public class UserInterface {
             break;
           case "2":
             app.saveSolarSystemToFile(stars);
-            running = false;
+            System.exit(0);
             break;
           default:
             System.out.println("Invalid choice. Please try again");
@@ -259,7 +259,7 @@ public class UserInterface {
     }
 
     if (moons.size() == 0) {
-      while (running) {
+      while (true) {
         System.out.println("This planet does not have any moons!");
         System.out.println("1. Add a moon to the solar system");
         System.out.println("2. Quit");
@@ -273,7 +273,7 @@ public class UserInterface {
             break;
           case "2":
             app.saveSolarSystemToFile(stars);
-            running = false;
+            System.exit(0);
             break;
           default:
             System.out.println("Invalid choice. Please try again");
